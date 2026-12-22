@@ -2,7 +2,13 @@ workflows:
   android-debug:
     name: Vignette Scanner (Debug APK)
     max_build_duration: 60
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: '*'
+          include: true
     environment:
       java: 17
       vars:
